@@ -41,7 +41,7 @@ export default {
       },
       backgroundImage: {
         "grid-white":
-          "linear-gradient(rgba(250,250,250,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(250,250,250,0.05) 1px, transparent 1px)",
+          "linear-gradient(rgba(250,250,250,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(250,250,250,0.04) 1px, transparent 1px)",
       },
       backgroundSize: {
         grid: "80px 80px",
@@ -49,16 +49,27 @@ export default {
       animation: {
         "pulse-dot": "pulse-dot 2s ease-in-out infinite",
         "float-orb": "float-orb 20s ease-in-out infinite",
+        "float-orb-rev": "float-orb 25s ease-in-out infinite reverse",
+        "shimmer": "shimmer 2.5s linear infinite",
+        "fade-up": "fade-up 0.6s ease-out forwards",
       },
       keyframes: {
         "pulse-dot": {
           "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0.3" },
+          "50%": { opacity: "0.2" },
         },
         "float-orb": {
           "0%, 100%": { transform: "translate(0, 0)" },
           "33%": { transform: "translate(30px, -20px)" },
           "66%": { transform: "translate(-20px, 15px)" },
+        },
+        "shimmer": {
+          "0%": { backgroundPosition: "-200% 0" },
+          "100%": { backgroundPosition: "200% 0" },
+        },
+        "fade-up": {
+          "0%": { opacity: "0", transform: "translateY(16px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
         },
       },
     },

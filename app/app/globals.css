@@ -36,7 +36,6 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Grain overlay */
   body::before {
     content: '';
     position: fixed;
@@ -44,61 +43,77 @@
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
     pointer-events: none;
     z-index: 9999;
-    opacity: 0.5;
+    opacity: 0.4;
   }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(250,250,250,0.08); border-radius: 2px; }
 }
 
 @layer components {
+  /* Buttons */
   .btn-primary {
-    @apply inline-flex items-center gap-2 px-7 py-3.5 bg-teal text-navy font-body font-bold text-[0.95rem] rounded-[10px] border-none cursor-pointer no-underline transition-all duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)];
+    @apply inline-flex items-center gap-2 px-7 py-3.5 bg-teal text-navy font-body font-bold text-[0.9rem] rounded-xl border-none cursor-pointer no-underline transition-all duration-300;
   }
   .btn-primary:hover {
-    @apply -translate-y-0.5 shadow-[0_8px_30px_#00E5A040];
+    @apply -translate-y-0.5 shadow-[0_12px_40px_#00E5A050] brightness-105;
   }
   .btn-secondary {
-    @apply inline-flex items-center gap-2 px-7 py-3.5 bg-transparent text-cream font-body font-semibold text-[0.95rem] rounded-[10px] border border-white/20 cursor-pointer no-underline transition-all duration-200;
+    @apply inline-flex items-center gap-2 px-7 py-3.5 bg-transparent text-cream font-body font-semibold text-[0.9rem] rounded-xl border border-white/15 cursor-pointer no-underline transition-all duration-200;
   }
   .btn-secondary:hover {
-    @apply border-white/40 bg-white/5;
+    @apply border-white/30 bg-white/[0.04];
   }
 
+  /* Cards */
   .card {
-    @apply bg-navy-light border border-white/10 rounded-2xl p-8 transition-all duration-300;
+    @apply bg-navy-light border border-white/[0.08] rounded-2xl p-6 transition-all duration-300;
   }
   .card:hover {
-    @apply border-white/20 -translate-y-1;
+    @apply border-white/[0.15] shadow-[0_8px_40px_rgba(0,0,0,0.25)];
   }
 
+  /* Badges */
   .badge {
-    @apply inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-mono text-[0.7rem] tracking-wide uppercase border border-white/10 bg-white/5 text-white/60;
+    @apply inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-mono text-[0.68rem] tracking-wide uppercase border border-white/10 bg-white/[0.04] text-white/50;
   }
 
+  /* Section */
   .section-label {
-    @apply font-mono text-[0.7rem] tracking-[0.15em] uppercase text-teal mb-4;
+    @apply font-mono text-[0.68rem] tracking-[0.18em] uppercase text-teal mb-4;
   }
-
   .section-title {
-    @apply font-display font-bold text-cream mb-5;
-    font-size: clamp(1.8rem, 4vw, 2.8rem);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
+    @apply font-display font-extrabold text-cream mb-5;
+    font-size: clamp(1.8rem, 4vw, 2.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
   }
 
+  /* Tags */
   .layer-tag {
-    @apply font-mono text-[0.65rem] px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-white/40;
+    @apply font-mono text-[0.62rem] px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-white/40;
   }
 
+  /* Form */
   .input-field {
-    @apply w-full px-4 py-3 bg-navy-mid border border-white/10 rounded-xl text-cream text-sm font-body placeholder-white/30 outline-none transition-all duration-200;
+    @apply w-full px-4 py-3 bg-navy-mid border border-white/[0.08] rounded-xl text-cream text-sm font-body placeholder-white/25 outline-none transition-all duration-200;
   }
   .input-field:focus {
-    @apply border-teal/50 shadow-[0_0_0_3px_#00E5A015];
+    @apply border-teal/40 shadow-[0_0_0_3px_#00E5A012];
   }
 
+  /* Stats */
   .stat-value {
-    @apply font-display font-bold text-teal text-[1.8rem] leading-tight;
+    @apply font-display font-bold text-teal text-[1.75rem] leading-tight;
   }
   .stat-label {
-    @apply text-[0.8rem] text-white/40 mt-1;
+    @apply text-[0.78rem] text-white/40 mt-1 leading-snug;
   }
+
+  /* Status pills */
+  .pill-teal   { @apply font-mono text-[0.62rem] px-2.5 py-0.5 rounded-full border text-teal   bg-teal/[0.08]        border-teal/20; }
+  .pill-amber  { @apply font-mono text-[0.62rem] px-2.5 py-0.5 rounded-full border text-amber  bg-amber/[0.08]       border-amber/20; }
+  .pill-red    { @apply font-mono text-[0.62rem] px-2.5 py-0.5 rounded-full border text-red    bg-red/[0.08]         border-red/20; }
+  .pill-indigo { @apply font-mono text-[0.62rem] px-2.5 py-0.5 rounded-full border text-[#818CF8] bg-[#818CF8]/[0.08] border-[#818CF8]/20; }
 }
