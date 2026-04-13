@@ -7,10 +7,11 @@ import { useState, useEffect } from "react";
 
 const NAV_LINKS = [
   { label: "How It Works", href: "/#how-it-works" },
+  { label: "Team", href: "/#team" },
   { label: "Inspector", href: "/dashboard/inspector" },
   { label: "Warehouse", href: "/dashboard/warehouse" },
   { label: "Lend", href: "/dashboard/lender" },
-  { label: "Docs", href: "/docs" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Nav() {

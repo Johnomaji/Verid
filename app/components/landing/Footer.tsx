@@ -4,6 +4,7 @@ const LINKS = [
   { label: "Inspector", href: "/dashboard/inspector" },
   { label: "Warehouse", href: "/dashboard/warehouse" },
   { label: "Lender", href: "/dashboard/lender" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Footer() {
