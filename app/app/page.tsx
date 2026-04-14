@@ -1,4 +1,5 @@
 import Hero from "@/components/landing/Hero";
+import Ticker from "@/components/landing/Ticker";
 import Problem from "@/components/landing/Problem";
 import Solution from "@/components/landing/Solution";
 import HowItWorks from "@/components/landing/HowItWorks";
@@ -12,6 +13,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Ticker />
       <Problem />
       <Solution />
       <HowItWorks />

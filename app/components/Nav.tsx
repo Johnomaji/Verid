@@ -14,6 +14,13 @@ const NAV_LINKS = [
   { label: "Contact", href: "/contact" },
 ];
 
+// Hash links live on the home page — don't highlight them individually.
+// Only highlight real page routes (no # in the href).
+function isActive(href: string, pathname: string) {
+  if (href.includes("#")) return false;
+  return pathname === href;
+}
+
 export default function Nav() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -53,7 +60,7 @@ export default function Nav() {
         {/* Desktop links */}
         <ul className="hidden md:flex items-center gap-1 list-none">
           {NAV_LINKS.map((link) => {
-            const active = pathname === link.href;
+            const active = isActive(link.href, pathname);
             return (
               <li key={link.href}>
                 <Link

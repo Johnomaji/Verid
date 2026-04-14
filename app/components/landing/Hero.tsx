@@ -1,6 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import StatCounter from "@/components/StatCounter";
+
+const STATS = [
+  { target: 100,  prefix: "$", suffix: "B+", decimals: 0, label: "Financing gap in African commodities" },
+  { target: 3,    prefix: "",  suffix: "",   decimals: 0, label: "Infrastructure layers" },
+  { target: 0.4,  prefix: "",  suffix: "s",  decimals: 1, label: "Solana finality" },
+];
 
 export default function Hero() {
   return (
@@ -18,7 +25,6 @@ export default function Hero() {
 
           {/* Left — copy */}
           <div>
-            {/* Badges */}
             <div className="flex flex-wrap gap-2 mb-8">
               <span className="badge">
                 <span className="w-1.5 h-1.5 rounded-full bg-teal animate-[pulse-dot_2s_ease-in-out_infinite]" />
@@ -28,7 +34,6 @@ export default function Hero() {
               <span className="badge">RWA Track</span>
             </div>
 
-            {/* Headline */}
             <h1
               className="font-display font-extrabold text-cream mb-6"
               style={{ fontSize: "clamp(2.6rem, 5.5vw, 4rem)", lineHeight: 1.06, letterSpacing: "-0.03em" }}
@@ -45,7 +50,6 @@ export default function Hero() {
               African commodities.
             </p>
 
-            {/* CTAs */}
             <div className="flex flex-wrap gap-3.5 mb-14">
               <Link href="/dashboard/warehouse" className="btn-primary">
                 Get Started
@@ -58,27 +62,29 @@ export default function Hero() {
               </Link>
             </div>
 
-            {/* Stats */}
+            {/* Animated stats */}
             <div className="flex gap-10">
-              {[
-                { value: "$100B+", label: "Financing gap in African commodities" },
-                { value: "3", label: "Infrastructure layers" },
-                { value: "0.4s", label: "Solana finality" },
-              ].map((s) => (
-                <div key={s.value}>
-                  <div className="stat-value">{s.value}</div>
+              {STATS.map((s) => (
+                <div key={s.label}>
+                  <div className="stat-value">
+                    <StatCounter
+                      target={s.target}
+                      prefix={s.prefix}
+                      suffix={s.suffix}
+                      decimals={s.decimals}
+                      duration={1600}
+                    />
+                  </div>
                   <div className="stat-label max-w-[90px]">{s.label}</div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Right — mock receipt card */}
+          {/* Right — animated receipt card */}
           <div className="hidden lg:flex justify-center items-center relative">
-            {/* Glow */}
             <div className="absolute w-[340px] h-[340px] rounded-full bg-teal/[0.1] blur-[80px]" />
 
-            {/* Main card */}
             <div className="relative w-[340px] bg-navy-light border border-teal/20 rounded-2xl p-6 shadow-[0_0_80px_#00E5A012]">
               {/* Card header */}
               <div className="flex items-center justify-between mb-5">
@@ -100,37 +106,53 @@ export default function Hero() {
               <div className="space-y-3 mb-5">
                 {[
                   { label: "Commodity", value: "Cocoa Beans", highlight: false },
-                  { label: "Quantity", value: "24,500 kg", highlight: false },
-                  { label: "Grade", value: "Grade A", highlight: false },
-                  { label: "Face Value", value: "$61,250", highlight: true },
+                  { label: "Quantity",  value: "24,500 kg",   highlight: false },
+                  { label: "Grade",     value: "Grade A",     highlight: false },
                 ].map((row) => (
                   <div key={row.label} className="flex items-center justify-between">
                     <span className="text-[0.8rem] text-white/40">{row.label}</span>
-                    <span className={`text-[0.85rem] font-medium ${row.highlight ? "text-amber" : "text-cream"}`}>
-                      {row.value}
-                    </span>
+                    <span className="text-[0.85rem] font-medium text-cream">{row.value}</span>
                   </div>
                 ))}
+                {/* Face value — animated counter */}
+                <div className="flex items-center justify-between">
+                  <span className="text-[0.8rem] text-white/40">Face Value</span>
+                  <StatCounter
+                    target={61250}
+                    prefix="$"
+                    duration={2200}
+                    className="text-[0.85rem] font-medium text-amber"
+                  />
+                </div>
               </div>
 
-              {/* Chain of custody */}
+              {/* Attestation chain — staggered pulse */}
               <div className="border-t border-white/[0.06] pt-4">
                 <p className="font-mono text-[0.58rem] text-white/25 uppercase tracking-widest mb-3">
                   Attestation Chain
                 </p>
                 <div className="flex items-center gap-2">
                   <div className="flex items-center gap-1.5">
-                    <div className="w-2 h-2 rounded-full bg-teal shadow-[0_0_6px_#00E5A0]" />
+                    <div
+                      className="w-2 h-2 rounded-full bg-teal animate-[pulse-dot_2s_ease-in-out_infinite]"
+                      style={{ animationDelay: "0s", boxShadow: "0 0 6px #00E5A0" }}
+                    />
                     <span className="text-[0.72rem] text-white/50">GPS Verified</span>
                   </div>
                   <div className="flex-1 h-px bg-gradient-to-r from-teal/30 to-white/10" />
                   <div className="flex items-center gap-1.5">
-                    <div className="w-2 h-2 rounded-full bg-teal shadow-[0_0_6px_#00E5A0]" />
+                    <div
+                      className="w-2 h-2 rounded-full bg-teal animate-[pulse-dot_2s_ease-in-out_infinite]"
+                      style={{ animationDelay: "0.6s", boxShadow: "0 0 6px #00E5A0" }}
+                    />
                     <span className="text-[0.72rem] text-white/50">On-chain</span>
                   </div>
                   <div className="flex-1 h-px bg-gradient-to-r from-white/10 to-amber/30" />
                   <div className="flex items-center gap-1.5">
-                    <div className="w-2 h-2 rounded-full bg-amber shadow-[0_0_6px_#F5A623]" />
+                    <div
+                      className="w-2 h-2 rounded-full bg-amber animate-[pulse-dot_2s_ease-in-out_infinite]"
+                      style={{ animationDelay: "1.2s", boxShadow: "0 0 6px #F5A623" }}
+                    />
                     <span className="text-[0.72rem] text-white/50">SPL Minted</span>
                   </div>
                 </div>
@@ -148,8 +170,8 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Floating loan card */}
-            <div className="absolute -bottom-4 -left-10 bg-navy-mid border border-[#818CF8]/20 rounded-xl p-4 w-[178px] shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
+            {/* Floating loan card — bobs up and down */}
+            <div className="absolute -bottom-4 -left-10 bg-navy-mid border border-[#818CF8]/20 rounded-xl p-4 w-[178px] shadow-[0_8px_30px_rgba(0,0,0,0.4)] animate-[float-card_4s_ease-in-out_infinite]">
               <p className="font-mono text-[0.58rem] text-[#818CF8] uppercase tracking-wider mb-1.5">Active Loan</p>
               <p className="font-display font-bold text-cream text-xl leading-none mb-0.5">$42,875</p>
               <p className="text-[0.7rem] text-white/35">70% LTV · 13.5% APR</p>

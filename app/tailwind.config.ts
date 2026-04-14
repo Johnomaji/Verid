@@ -47,11 +47,13 @@ export default {
         grid: "80px 80px",
       },
       animation: {
-        "pulse-dot": "pulse-dot 2s ease-in-out infinite",
-        "float-orb": "float-orb 20s ease-in-out infinite",
-        "float-orb-rev": "float-orb 25s ease-in-out infinite reverse",
-        "shimmer": "shimmer 2.5s linear infinite",
-        "fade-up": "fade-up 0.6s ease-out forwards",
+        "pulse-dot":    "pulse-dot 2s ease-in-out infinite",
+        "float-orb":    "float-orb 20s ease-in-out infinite",
+        "float-orb-rev":"float-orb 25s ease-in-out infinite reverse",
+        "shimmer":      "shimmer 2.5s linear infinite",
+        "fade-up":      "fade-up 0.6s ease-out forwards",
+        "marquee":      "marquee 38s linear infinite",
+        "float-card":   "float-card 4s ease-in-out infinite",
       },
       keyframes: {
         "pulse-dot": {
@@ -70,6 +72,14 @@ export default {
         "fade-up": {
           "0%": { opacity: "0", transform: "translateY(16px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        "marquee": {
+          "0%":   { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
+        "float-card": {
+          "0%, 100%": { transform: "translateY(0px)" },
+          "50%":       { transform: "translateY(-8px)" },
         },
       },
     },

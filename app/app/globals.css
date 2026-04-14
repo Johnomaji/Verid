@@ -54,10 +54,24 @@
 @layer components {
   /* Buttons */
   .btn-primary {
-    @apply inline-flex items-center gap-2 px-7 py-3.5 bg-teal text-navy font-body font-bold text-[0.9rem] rounded-xl border-none cursor-pointer no-underline transition-all duration-300;
+    @apply inline-flex items-center gap-2 px-7 py-3.5 bg-teal text-navy font-body font-bold text-[0.9rem] rounded-xl border-none cursor-pointer no-underline transition-all duration-300 relative overflow-hidden;
   }
   .btn-primary:hover {
     @apply -translate-y-0.5 shadow-[0_12px_40px_#00E5A050] brightness-105;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(105deg, transparent, rgba(255,255,255,0.3), transparent);
+    transform: skewX(-15deg);
+    pointer-events: none;
+  }
+  .btn-primary:hover::after {
+    animation: btn-shimmer 0.65s ease forwards;
   }
   .btn-secondary {
     @apply inline-flex items-center gap-2 px-7 py-3.5 bg-transparent text-cream font-body font-semibold text-[0.9rem] rounded-xl border border-white/15 cursor-pointer no-underline transition-all duration-200;
@@ -116,4 +130,9 @@
   .pill-amber  { @apply font-mono text-[0.62rem] px-2.5 py-0.5 rounded-full border text-amber  bg-amber/[0.08]       border-amber/20; }
   .pill-red    { @apply font-mono text-[0.62rem] px-2.5 py-0.5 rounded-full border text-red    bg-red/[0.08]         border-red/20; }
   .pill-indigo { @apply font-mono text-[0.62rem] px-2.5 py-0.5 rounded-full border text-[#818CF8] bg-[#818CF8]/[0.08] border-[#818CF8]/20; }
+}
+
+@keyframes btn-shimmer {
+  from { left: -80%; }
+  to   { left: 130%; }
 }

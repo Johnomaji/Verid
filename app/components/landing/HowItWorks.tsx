@@ -1,3 +1,8 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import AnimateIn from "@/components/AnimateIn";
+
 const STEPS = [
   {
     num: "01",
@@ -47,67 +52,127 @@ const STEPS = [
 ];
 
 export default function HowItWorks() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const [activeStep, setActiveStep] = useState(-1);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => setActiveStep(0), 250);
+          setTimeout(() => setActiveStep(1), 750);
+          setTimeout(() => setActiveStep(2), 1250);
+          setTimeout(() => setActiveStep(3), 1750);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.3 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   return (
-    <section id="how-it-works" className="py-[120px] relative">
+    <section id="how-it-works" className="py-[120px] relative border-t border-white/[0.04]" ref={sectionRef}>
       <div className="max-w-[1200px] mx-auto px-6">
-        <div className="text-center mb-14">
+        <AnimateIn className="text-center mb-14">
           <p className="section-label justify-center flex">How It Works</p>
           <h2 className="section-title mx-auto max-w-[500px]">From Floor to Liquidity in 4 Steps</h2>
-        </div>
+        </AnimateIn>
 
-        {/* Steps grid */}
         <div className="relative">
-          {/* Desktop connector line */}
-          <div className="hidden md:block absolute top-[28px] left-[calc(12.5%+20px)] right-[calc(12.5%+20px)] h-px bg-gradient-to-r from-teal/30 via-amber/20 to-[#818CF8]/30" />
+          {/* Base connector (dim, always visible) */}
+          <div className="hidden md:block absolute top-[28px] left-[calc(12.5%+20px)] right-[calc(12.5%+20px)] h-px bg-white/[0.06]" />
+
+          {/* Animated connector fill — draws left to right as steps activate */}
+          <div
+            className="hidden md:block absolute top-[28px] left-[calc(12.5%+20px)] h-px overflow-hidden transition-[width] duration-700 ease-out"
+            style={{
+              right: "auto",
+              width: activeStep >= 0
+                ? `calc(${(activeStep / (STEPS.length - 1)) * 100}% * (100% - calc(25% + 40px)) / 100%)`
+                : "0",
+              background: "linear-gradient(90deg, #00E5A0, #F5A623, #818CF8)",
+            }}
+          />
+
+          {/* Simpler version — percentage of the connector span */}
+          <div
+            className="hidden md:block absolute top-[28px] left-[calc(12.5%+20px)] right-[calc(12.5%+20px)] h-px overflow-hidden"
+            style={{ background: "transparent" }}
+          >
+            <div
+              className="h-full transition-[width] duration-700 ease-out"
+              style={{
+                width: activeStep >= 0
+                  ? `${(activeStep / (STEPS.length - 1)) * 100}%`
+                  : "0%",
+                background: "linear-gradient(90deg, #00E5A0, #F5A623 60%, #818CF8)",
+              }}
+            />
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            {STEPS.map((step, i) => (
-              <div key={step.num} className="flex flex-col items-center text-center gap-5">
-                {/* Circle */}
-                <div
-                  className="relative w-14 h-14 rounded-full flex items-center justify-center z-10 border transition-all duration-300"
-                  style={{
-                    background: `${step.accent}12`,
-                    borderColor: `${step.accent}30`,
-                    color: step.accent,
-                  }}
-                >
-                  {step.icon}
-                  {/* Step number */}
-                  <span
-                    className="absolute -top-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center font-mono text-[0.55rem] font-bold border"
+            {STEPS.map((step, i) => {
+              const isLit = activeStep >= i;
+              return (
+                <div key={step.num} className="flex flex-col items-center text-center gap-5">
+                  {/* Circle */}
+                  <div
+                    className="relative w-14 h-14 rounded-full flex items-center justify-center z-10 border"
                     style={{
-                      background: "#0A1628",
-                      borderColor: `${step.accent}40`,
-                      color: step.accent,
+                      background:   isLit ? `${step.accent}18` : "rgba(255,255,255,0.04)",
+                      borderColor:  isLit ? `${step.accent}50` : "rgba(255,255,255,0.1)",
+                      color:        isLit ? step.accent         : "rgba(255,255,255,0.25)",
+                      boxShadow:    isLit ? `0 0 20px ${step.accent}35` : "none",
+                      transition:   "all 0.5s cubic-bezier(0.16,1,0.3,1)",
                     }}
                   >
-                    {i + 1}
-                  </span>
-                </div>
+                    {step.icon}
+                    <span
+                      className="absolute -top-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center font-mono text-[0.55rem] font-bold border transition-all duration-500"
+                      style={{
+                        background:  "#0A1628",
+                        borderColor: isLit ? `${step.accent}60` : "rgba(255,255,255,0.1)",
+                        color:       isLit ? step.accent          : "rgba(255,255,255,0.2)",
+                      }}
+                    >
+                      {i + 1}
+                    </span>
+                  </div>
 
-                <div>
-                  <h4 className="font-display font-bold text-cream text-[0.95rem] mb-2 leading-snug">
-                    {step.title}
-                  </h4>
-                  <p className="text-[0.82rem] text-white/45 leading-[1.65]">{step.desc}</p>
-                </div>
+                  <div
+                    style={{
+                      opacity:    isLit ? 1 : 0.35,
+                      transition: "opacity 0.5s ease",
+                    }}
+                  >
+                    <h4 className="font-display font-bold text-cream text-[0.95rem] mb-2 leading-snug">
+                      {step.title}
+                    </h4>
+                    <p className="text-[0.82rem] text-white/45 leading-[1.65]">{step.desc}</p>
+                  </div>
 
-                {/* Mobile connector */}
-                {i < STEPS.length - 1 && (
-                  <div className="md:hidden w-px h-8 bg-gradient-to-b from-white/15 to-transparent" />
-                )}
-              </div>
-            ))}
+                  {/* Mobile connector */}
+                  {i < STEPS.length - 1 && (
+                    <div
+                      className="md:hidden w-px h-8 transition-colors duration-500"
+                      style={{ background: isLit ? `${step.accent}40` : "rgba(255,255,255,0.08)" }}
+                    />
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
 
-        {/* Bottom note */}
-        <div className="mt-14 text-center">
+        <AnimateIn delay={320} className="mt-14 text-center">
           <p className="text-[0.82rem] text-white/30 font-mono">
             End-to-end time: minutes, not months.
           </p>
-        </div>
+        </AnimateIn>
       </div>
     </section>
   );

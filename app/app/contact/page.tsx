@@ -264,16 +264,66 @@ export default function ContactPage() {
               </div>
             ))}
 
-            {/* Tagline card */}
+            {/* Africa map card */}
             <div className="bg-navy-light border border-teal/[0.12] rounded-2xl p-6 relative overflow-hidden">
               <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-teal/30 to-transparent" />
-              <div className="absolute -bottom-8 -right-8 w-32 h-32 rounded-full bg-teal/[0.05] blur-2xl" />
-              <p className="font-mono text-[0.6rem] uppercase tracking-wider text-teal mb-3">Mission</p>
-              <p className="text-[0.88rem] text-white/55 leading-[1.75]">
-                VeridLayer is building the trust infrastructure that turns{" "}
-                <span className="text-cream/70">stranded African commodity inventory</span> into institutional-grade on-chain collateral.
-              </p>
-              <div className="mt-4 flex items-center gap-2">
+              <p className="font-mono text-[0.6rem] uppercase tracking-wider text-teal mb-4">Operations Focus</p>
+
+              {/* SVG Africa map */}
+              <div className="relative w-full flex justify-center">
+                <svg
+                  viewBox="0 0 200 215"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="w-full max-w-[220px]"
+                >
+                  {/* Subtle grid */}
+                  {[60, 100, 140].map((x) => (
+                    <line key={`vl-${x}`} x1={x} y1="0" x2={x} y2="215" stroke="rgba(250,250,250,0.035)" strokeWidth="0.5"/>
+                  ))}
+                  {[53, 107, 161].map((y) => (
+                    <line key={`hl-${y}`} x1="0" y1={y} x2="200" y2={y} stroke="rgba(250,250,250,0.035)" strokeWidth="0.5"/>
+                  ))}
+
+                  {/* Africa continent */}
+                  <path
+                    d="M 95 3 L 125 3 L 152 14 L 163 30 L 168 52 L 170 72 L 180 72 L 175 92 L 168 115 L 160 138 L 145 160 L 128 182 L 110 198 L 90 202 L 70 196 L 50 180 L 35 158 L 23 135 L 18 110 L 20 88 L 28 82 L 45 88 L 62 88 L 72 86 L 68 78 L 55 82 L 40 78 L 28 72 L 22 62 L 22 45 L 32 28 L 50 14 L 70 6 Z"
+                    fill="rgba(15,31,56,0.9)"
+                    stroke="rgba(250,250,250,0.1)"
+                    strokeWidth="1"
+                    strokeLinejoin="round"
+                  />
+
+                  {/* Lagos dot — ~(67, 87) */}
+                  {/* Outer pulse ring */}
+                  <circle cx="67" cy="87" r="5" fill="none" stroke="#00E5A0" strokeWidth="1">
+                    <animate attributeName="r" values="5;13" dur="2.2s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" values="0.45;0" dur="2.2s" repeatCount="indefinite"/>
+                  </circle>
+                  {/* Inner dot */}
+                  <circle cx="67" cy="87" r="3.5" fill="#00E5A0" />
+                  <circle cx="67" cy="87" r="1.5" fill="#0A1628" />
+
+                  {/* Lagos label */}
+                  <text x="75" y="85" fill="#00E5A0" fontSize="7.5" fontFamily="monospace" letterSpacing="0.8" opacity="0.9">Lagos</text>
+
+                  {/* Abidjan secondary dot */}
+                  <circle cx="49" cy="91" r="2" fill="#F5A623" opacity="0.55"/>
+                </svg>
+              </div>
+
+              <div className="mt-4 space-y-2">
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-2 rounded-full bg-teal shadow-[0_0_6px_#00E5A0]" />
+                  <span className="font-mono text-[0.62rem] text-white/50">Lagos, Nigeria — HQ</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-2 rounded-full bg-amber opacity-55" />
+                  <span className="font-mono text-[0.62rem] text-white/35">Abidjan, Côte d&apos;Ivoire</span>
+                </div>
+              </div>
+
+              <div className="mt-4 pt-4 border-t border-white/[0.06] flex items-center gap-2">
                 <div className="w-1.5 h-1.5 rounded-full bg-teal animate-[pulse-dot_2s_ease-in-out_infinite]" />
                 <span className="font-mono text-[0.62rem] text-teal">Live on Solana Devnet</span>
               </div>
