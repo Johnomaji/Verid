@@ -57,9 +57,14 @@ export default function Footer() {
       {/* Row 2 */}
       <div className="max-w-[1200px] mx-auto px-6 py-5">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-          <p className="font-mono text-[0.58rem] text-white/20">
-            © {new Date().getFullYear()} VeridLayer. All rights reserved.
-          </p>
+          <div className="flex flex-col gap-1">
+            <p className="font-mono text-[0.58rem] text-white/20">
+              © {new Date().getFullYear()} VeridLayer. All rights reserved.
+            </p>
+            <p className="font-mono text-[0.58rem] text-white/20">
+              VeridLayer is a product of Motiv Systems Ltd · RC: 9437656
+            </p>
+          </div>
           <div className="flex items-center gap-3">
             <span className="font-mono text-[0.58rem] text-white/20">Colosseum Frontier Hackathon 2026</span>
             <span className="text-white/10">·</span>

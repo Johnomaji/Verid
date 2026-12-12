@@ -7,7 +7,6 @@ import WhySolana from "@/components/landing/WhySolana";
 import Roadmap from "@/components/landing/Roadmap";
 import Team from "@/components/landing/Team";
 import CTA from "@/components/landing/CTA";
-import Footer from "@/components/landing/Footer";
 
 export default function Home() {
   return (
@@ -21,7 +20,6 @@ export default function Home() {
       <Roadmap />
       <Team />
       <CTA />
-      <Footer />
     </>
   );
 }
